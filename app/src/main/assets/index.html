@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f72"><meta name="description" content="Hisoblar, kartalar, kreditlar va budjetni boshqarish">
+<link rel="manifest" href="manifest.webmanifest"><title>Mening moliyam</title>
+<style>
+:root{--bg:#f3f6f8;--panel:#fff;--ink:#18272c;--muted:#718087;--line:#e4ebed;--brand:#087f72;--soft:#e0f4f0;--red:#c84b45;--green:#16845b;--amber:#b7791f;--shadow:0 8px 26px #183b4510}
+[data-theme=dark]{--bg:#10191d;--panel:#19262b;--ink:#eaf1f2;--muted:#9aadb2;--line:#2a3a40;--brand:#55c7b5;--soft:#203e3a;--red:#ff8178;--green:#55d6a0;--amber:#f4bd61;--shadow:0 8px 24px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:17px;font-weight:850}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500}.head-actions{display:flex;gap:7px}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 11px}
+main{max-width:820px;margin:auto;padding:15px}.page{display:none}.page.active{display:block}h2{font-size:21px;margin:7px 0 14px;letter-spacing:-.4px}h3{font-size:15px;margin:0 0 11px}.muted{color:var(--muted)}.small{font-size:11px}.tiny{font-size:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);margin-bottom:11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric .label{font-size:11px;color:var(--muted)}.metric .value{font-size:20px;font-weight:850;margin-top:5px;letter-spacing:-.5px}.positive{color:var(--green)}.negative{color:var(--red)}.amber{color:var(--amber)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.row.wrap{flex-wrap:wrap}.actions{display:flex;gap:7px;flex-wrap:wrap}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:10px 13px;font-weight:750}.primary{background:var(--brand);color:white}.secondary{background:var(--soft);color:var(--ink)}.danger{background:#ffe7e5;color:#9f2822}.wide{width:100%}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);outline:none}label{display:block;font-size:11px;color:var(--muted);margin:9px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.full{grid-column:1/-1}
+.pill{font-size:10px;border-radius:99px;padding:4px 8px;background:var(--soft);color:var(--brand);white-space:nowrap}
+.list{display:flex;flex-direction:column}.item{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.item-title{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item-sub{font-size:10px;color:var(--muted);margin-top:3px}.item-right{text-align:right;white-space:nowrap}.emoji{width:38px;height:38px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.account-card{min-width:0}.account-top{display:flex;justify-content:space-between;align-items:center}.account-bal{font-size:19px;font-weight:850;margin:12px 0 3px}.account-meta{font-size:10px;color:var(--muted)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 3px max(7px,env(safe-area-inset-bottom))}
+.nav{border:0;background:none;color:var(--muted);font-size:9px;padding:4px 1px}.nav span{display:block;font-size:19px;margin-bottom:2px}.nav.active{color:var(--brand);font-weight:850}
+.empty{text-align:center;color:var(--muted);padding:18px 6px}.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:10}.modal.show{display:flex}.sheet{background:var(--panel);border-radius:22px 22px 0 0;padding:18px;width:100%;max-width:820px;margin:auto;max-height:92vh;overflow:auto}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:11px 4px;color:var(--ink);font-size:10px}.quick b{display:block;font-size:21px;margin-bottom:4px}
+.chiprow{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:7px 11px;white-space:nowrap;font-size:11px}.chip.active{background:var(--soft);color:var(--brand);border-color:var(--brand)}
+canvas{width:100%;height:165px}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#17252b;color:#fff;padding:10px 15px;border-radius:12px;z-index:30;display:none;max-width:90%;font-size:12px}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;align-items:center;justify-content:center;padding:24px}#lock.show{display:flex}.lockbox{max-width:350px;width:100%;text-align:center}
+@media(min-width:600px){main{padding:22px}.bottom{max-width:820px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}.grid.accounts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand">◈ Mening moliyam<small>Shaxsiy moliya boshqaruvi</small></div><div class="head-actions"><button class="iconbtn" onclick="openTxn('transfer')" title="O‘tkazma">⇄</button><button class="iconbtn" id="themeBtn" onclick="toggleTheme()">☾</button></div></header>
+<main>
+<section class="page active" id="home">
+<h2>Moliyaviy holat</h2>
+<div class="grid">
+ <div class="card metric"><div class="label">Sof boylik</div><div class="value" id="netWorth">0 so‘m</div><div class="small muted">Aktivlar − kredit qarzlari</div></div>
+ <div class="card metric"><div class="label">Jami mablag‘lar</div><div class="value" id="assets">0 so‘m</div><div class="small muted">Naqd va bank hisoblari</div></div>
+ <div class="card metric"><div class="label">Oylik daromad</div><div class="value positive" id="monthIncome">0 so‘m</div></div>
+ <div class="card metric"><div class="label">Oylik xarajat</div><div class="value negative" id="monthExpense">0 so‘m</div></div>
+</div>
+<div class="card"><div class="row"><h3>Hisoblarim</h3><button class="secondary" onclick="go('accounts')">Barchasi →</button></div><div id="homeAccounts" class="grid accounts"></div></div>
+<div class="card"><div class="row"><h3>Tezkor kiritish</h3><span class="pill">Bir bosishda</span></div><div class="quick">
+<button onclick="openTxn('income')"><b>💰</b>Daromad</button><button onclick="openTxn('expense')"><b>🛍️</b>Xarajat</button><button onclick="openTxn('transfer')"><b>🔁</b>O‘tkazma</button><button onclick="openAccount()"><b>🏦</b>Hisob qo‘shish</button>
+</div></div>
+<div class="card"><div class="row"><h3>Budjet nazorati</h3><button class="secondary" onclick="go('budgets')">Sozlash</button></div><div id="homeBudgets"></div></div>
+<div class="card"><h3>Oxirgi operatsiyalar</h3><div id="recentTx"></div></div>
+</section>
+
+<section class="page" id="accounts">
+<div class="row"><h2>Hisoblar va kartalar</h2><button class="primary" onclick="openAccount()">＋ Qo‘shish</button></div>
+<div class="grid accounts" id="accountsList"></div>
+<div class="card"><h3>Hisoblar bo‘yicha tushuncha</h3><div class="small muted">Kredit karta qoldig‘i qarz sifatida yuritiladi. Kredit kartadan xarid qilsangiz qarz ortadi; to‘lov qilsangiz qarz kamayadi. Hisoblar orasidagi o‘tkazma daromad/xarajatga qo‘shilmaydi.</div></div>
+</section>
+
+<section class="page" id="transactions">
+<h2>Operatsiyalar</h2>
+<div class="row wrap"><button class="primary" onclick="openTxn()">＋ Operatsiya</button><button class="secondary" onclick="openTxn('transfer')">⇄ O‘tkazma</button></div>
+<div class="card" style="margin-top:11px"><div class="formgrid"><div><label>Oy</label><input type="month" id="txMonth"></div><div><label>Operatsiya turi</label><select id="txFilter"><option value="all">Barchasi</option><option value="income">Daromad</option><option value="expense">Xarajat</option><option value="transfer">O‘tkazma</option></select></div><div class="full"><label>Qidirish</label><input id="txSearch" placeholder="Izoh, kategoriya, hisob..."></div></div><div id="txList" class="list" style="margin-top:8px"></div></div>
+</section>
+
+<section class="page" id="budgets">
+<div class="row"><h2>Budjetlar</h2><button class="primary" onclick="openBudget()">＋ Limit</button></div>
+<div class="card"><p class="small muted">Har bir kategoriya uchun oylik xarajat limitini belgilang. Sarflangan summa va qolgan limit avtomatik hisoblanadi.</p><div id="budgetList"></div></div>
+</section>
+
+<section class="page" id="reports">
+<h2>Tahlil va hisobotlar</h2>
+<div class="card"><label>Hisobot oyi</label><input type="month" id="reportMonth"><div class="grid" style="margin-top:12px"><div><div class="muted small">Daromad</div><strong id="repIncome">0</strong></div><div><div class="muted small">Xarajat</div><strong id="repExpense">0</strong></div><div><div class="muted small">Farq</div><strong id="repNet">0</strong></div><div><div class="muted small">Operatsiyalar</div><strong id="repCount">0</strong></div></div></div>
+<div class="card"><h3>Xarajatlar kategoriyasi</h3><div id="categoryReport"></div></div>
+<div class="card"><h3>Ma’lumotlarni eksport qilish</h3><p class="small muted">CSV fayllari Excel’da ochiladi. To‘liq zaxira JSON formatida.</p><div class="actions"><button class="primary" onclick="exportCSV()">📊 Excel uchun CSV</button><button class="secondary" onclick="backup()">💾 Zaxira olish</button></div></div>
+</section>
+
+<section class="page" id="settings">
+<h2>Sozlamalar</h2>
+<div class="card"><h3>🔐 Xavfsizlik</h3><p class="small muted">PIN-kod ilova ekranini qulflaydi. Bu qurilma darajasidagi shifrlash o‘rnini bosmaydi.</p><div class="actions"><button class="primary" onclick="setPin()">PIN o‘rnatish</button><button class="secondary" onclick="removePin()">PINni o‘chirish</button></div></div>
+<div class="card"><h3>💾 Zaxira va tiklash</h3><p class="small muted">Avtomatik zaxira brauzer xotirasida yangilanadi. Telefon/brauzer ma’lumotlari o‘chib ketishidan himoya qilish uchun faylni ham yuklab oling.</p><div class="actions"><button class="secondary" onclick="backup()">Zaxira yuklab olish</button><button class="secondary" onclick="$('restoreFile').click()">Zaxirani tiklash</button><input id="restoreFile" type="file" accept="application/json" hidden onchange="restoreBackup(event)"></div></div>
+<div class="card"><h3>🎨 Ko‘rinish</h3><div class="row"><span>Ochiq / qorong‘i rejim</span><button class="secondary" onclick="toggleTheme()">Almashtirish</button></div></div>
+<div class="card"><h3>⚠️ Ma’lumotlarni boshqarish</h3><button class="danger" onclick="clearAll()">Barcha ma’lumotlarni o‘chirish</button></div>
+<div class="small muted" style="text-align:center;padding:12px">Mening moliyam · Offline PWA · Prototip 2.0</div>
+</section>
+</main>
+<nav class="bottom">
+<button class="nav active" data-go="home"><span>⌂</span>Bosh sahifa</button><button class="nav" data-go="accounts"><span>▣</span>Hisoblar</button><button class="nav" data-go="transactions"><span>⇄</span>Operatsiya</button><button class="nav" data-go="budgets"><span>◉</span>Budjet</button><button class="nav" data-go="reports"><span>▥</span>Hisobot</button>
+</nav>
+
+<div class="modal" id="txnModal"><div class="sheet"><div class="row"><h2 id="txnTitle">Operatsiya</h2><button class="iconbtn" onclick="closeModal('txnModal')">✕</button></div>
+<div class="chiprow" id="txnTypes"><button class="chip active" data-type="expense">🛍 Xarajat</button><button class="chip" data-type="income">💰 Daromad</button><button class="chip" data-type="transfer">🔁 O‘tkazma</button></div>
+<div class="formgrid">
+<div class="full"><label>Summa (so‘m)</label><input id="tAmount" type="number" min="1" inputmode="decimal" placeholder="Masalan, 150000"></div>
+<div id="fromWrap"><label id="fromLabel">Qaysi hisobdan?</label><select id="tFrom"></select></div><div id="toWrap"><label id="toLabel">Qaysi hisobga?</label><select id="tTo"></select></div>
+<div id="catWrap"><label>Kategoriya</label><select id="tCategory"></select></div><div><label>Sana</label><input id="tDate" type="date"></div>
+<div class="full"><label>Izoh / savdogar / manba</label><input id="tNote" placeholder="Masalan: Oylik maosh, supermarket..."></div>
+</div><div class="small muted" id="txnHint" style="margin:10px 0"></div><button class="primary wide" onclick="saveTxn()">Saqlash</button></div></div>
+
+<div class="modal" id="accountModal"><div class="sheet"><div class="row"><h2>Hisob qo‘shish</h2><button class="iconbtn" onclick="closeModal('accountModal')">✕</button></div>
+<div class="formgrid"><div class="full"><label>Hisob nomi</label><input id="aName" placeholder="Masalan: Ish haqi kartam"></div><div><label>Hisob turi</label><select id="aType"><option value="cash">Naqd pul</option><option value="debit">Bank kartasi / hisob</option><option value="credit">Kredit karta</option><option value="savings">Jamg‘arma</option></select></div><div><label>Belgi / ikonka</label><select id="aIcon"><option>💵</option><option>💳</option><option>🏦</option><option>💎</option><option>👛</option><option>🪙</option><option>📱</option></select></div><div><label>Boshlang‘ich qoldiq (so‘m)</label><input id="aOpening" type="number" value="0"></div><div id="creditLimitWrap"><label>Kredit limiti (so‘m)</label><input id="aLimit" type="number" value="0"></div><div class="full"><label>Izoh (ixtiyoriy)</label><input id="aNote"></div></div><p class="small muted" id="accountHint">Oddiy hisoblar uchun boshlang‘ich qoldiq — mavjud pul.</p><button class="primary wide" style="margin-top:10px" onclick="saveAccount()">Hisobni saqlash</button></div></div>
+
+<div class="modal" id="budgetModal"><div class="sheet"><div class="row"><h2>Budjet limiti</h2><button class="iconbtn" onclick="closeModal('budgetModal')">✕</button></div><label>Kategoriya</label><select id="bCategory"></select><label>Oylik limit (so‘m)</label><input id="bLimit" type="number" min="1"><button class="primary wide" style="margin-top:12px" onclick="saveBudget()">Saqlash</button></div></div>
+<div id="lock"><div class="lockbox card"><div style="font-size:32px">🔐</div><h2>Ilova qulflangan</h2><p class="muted">Davom etish uchun PIN-kodni kiriting</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-kod" style="text-align:center;letter-spacing:8px"><button class="primary wide" style="margin-top:12px" onclick="unlock()">Ochish</button><div id="lockError" class="small negative" style="margin-top:8px"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10), curMonth=()=>today().slice(0,7);
+const money=n=>new Intl.NumberFormat('uz-UZ',{maximumFractionDigits:0}).format(Math.round(Number(n)||0))+' so‘m';
+const cats={
+expense:[['🍽️','Oziq-ovqat'],['🚕','Transport'],['🏠','Uy-joy'],['💡','Kommunal'],['💊','Sog‘liq'],['📚','Ta’lim'],['👕','Kiyim-kechak'],['🎬','Ko‘ngilochar'],['🛒','Xaridlar'],['💳','Kredit to‘lovi'],['🎁','Sovg‘a'],['📦','Boshqa']],
+income:[['💼','Maosh'],['🧾','Xizmat haqi'],['📈','Investitsiya'],['🎁','Sovg‘a'],['🏠','Ijara daromadi'],['💰','Qo‘shimcha daromad'],['📦','Boshqa']]
+};
+const defaults={accounts:[],txns:[],budgets:[],theme:'light',pinHash:null};
+let db=load();
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem('mm_pro')||'{}')}}catch(e){return {...defaults}}}
+function save(){localStorage.setItem('mm_pro',JSON.stringify(db));localStorage.setItem('mm_pro_backup',JSON.stringify({savedAt:new Date().toISOString(),db}));render()}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function typeName(t){return t==='cash'?'Naqd pul':t==='debit'?'Bank kartasi':t==='credit'?'Kredit karta':'Jamg‘arma'}
+function accountBalance(a){let v=Number(a.opening)||0;db.txns.forEach(t=>{if(t.type==='income'&&t.to===a.id)v+=t.amount;if(t.type==='expense'&&t.from===a.id)v-=t.amount;if(t.type==='transfer'){if(t.from===a.id)v-=t.amount;if(t.to===a.id)v+=t.amount}});return v}
+function normalAccounts(){return db.accounts.filter(a=>a.type!=='credit')}
+function totalAssets(){return normalAccounts().reduce((s,a)=>s+accountBalance(a),0)}
+function totalDebt(){return db.accounts.filter(a=>a.type==='credit').reduce((s,a)=>s+accountBalance(a),0)}
+function netWorth(){return totalAssets()-totalDebt()}
+function monthTx(m){return db.txns.filter(t=>t.date?.startsWith(m))}
+function sums(m){let ts=monthTx(m);return {income:ts.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),expense:ts.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0)}}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.go===id));render();window.scrollTo(0,0)}
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>go(n.dataset.go));
+function theme(){document.documentElement.dataset.theme=db.theme;$('themeBtn').textContent=db.theme==='dark'?'☀':'☾'}
+function toggleTheme(){db.theme=db.theme==='dark'?'light':'dark';save()}
+function closeModal(id){$(id).classList.remove('show')}
+function optionsAccounts(){return db.accounts.map(a=>`<option value="${a.id}">${a.icon||'💳'} ${esc(a.name)} · ${money(accountBalance(a))}${a.type==='credit'?' qarz':''}</option>`).join('')}
+let txType='expense';
+function openTxn(type='expense'){if(!db.accounts.length){toast('Avval kamida bitta hisob qo‘shing');openAccount();return}txType=type;$('tAmount').value='';$('tDate').value=today();$('tNote').value='';$('tFrom').innerHTML=optionsAccounts();$('tTo').innerHTML=optionsAccounts();fillCat();setTxType(type);$('txnModal').classList.add('show')}
+function setTxType(t){txType=t;document.querySelectorAll('#txnTypes .chip').forEach(b=>b.classList.toggle('active',b.dataset.type===t));$('txnTitle').textContent=t==='income'?'Daromad kiritish':t==='expense'?'Xarajat kiritish':'Hisoblar orasida o‘tkazma';$('fromWrap').style.display=t==='income'?'none':'block';$('toWrap').style.display=t==='expense'?'none':'block';$('catWrap').style.display=t==='transfer'?'none':'block';$('fromLabel').textContent=t==='expense'?'Qaysi hisobdan?':'Qaysi hisobdan?';$('toLabel').textContent=t==='income'?'Qaysi hisobga?':'Qaysi hisobga?';$('txnHint').textContent=t==='transfer'?'O‘tkazma daromad yoki xarajat hisoblanmaydi. Kredit kartaga o‘tkazma qarzni kamaytiradi.':t==='expense'?'Kredit kartadan xarid qilsangiz, kredit qarzi ortadi.':'Daromad tanlangan hisob balansiga qo‘shiladi.'}
+document.querySelectorAll('#txnTypes .chip').forEach(b=>b.onclick=()=>setTxType(b.dataset.type));
+function fillCat(){let arr=cats[txType]||[];$('tCategory').innerHTML=arr.map(([i,n])=>`<option value="${n}">${i} ${n}</option>`).join('')}
+function saveTxn(){let amount=Number($('tAmount').value),from=$('tFrom').value,to=$('tTo').value;if(!amount||amount<=0){toast('Summani to‘g‘ri kiriting');return}if(txType==='transfer'&&(!from||!to||from===to)){toast('Turli ikkita hisobni tanlang');return}if(txType==='expense'&&!from||txType==='income'&&!to){toast('Hisob tanlang');return}
+let t={id:crypto.randomUUID(),type:txType,amount,date:$('tDate').value||today(),from:txType==='income'?null:from,to:txType==='expense'?null:to,category:txType==='transfer'?'O‘tkazma':$('tCategory').value,note:$('tNote').value.trim()};db.txns.unshift(t);closeModal('txnModal');save();toast('Operatsiya saqlandi')}
+function deleteTxn(id){if(confirm('Operatsiya o‘chirilsinmi?')){db.txns=db.txns.filter(t=>t.id!==id);save()}}
+function openAccount(){$('aName').value='';$('aOpening').value='0';$('aLimit').value='0';$('aNote').value='';$('aType').value='debit';$('accountModal').classList.add('show');updateAccountHint()}
+$('aType').onchange=updateAccountHint;
+function updateAccountHint(){$('creditLimitWrap').style.display=$('aType').value==='credit'?'block':'none';$('accountHint').textContent=$('aType').value==='credit'?'Kredit karta uchun boshlang‘ich qoldiq — mavjud qarz miqdori. Limit alohida ko‘rsatiladi.':'Boshlang‘ich qoldiq — ushbu hisobdagi hozirgi pul miqdori.'}
+function saveAccount(){let name=$('aName').value.trim(),type=$('aType').value;if(!name){toast('Hisob nomini kiriting');return}let opening=Number($('aOpening').value)||0,limit=Number($('aLimit').value)||0;if(opening<0||limit<0){toast('Manfiy qiymat kiritmang');return}db.accounts.push({id:crypto.randomUUID(),name,type,icon:$('aIcon').value,opening,limit,note:$('aNote').value});closeModal('accountModal');save();toast('Hisob qo‘shildi')}
+function removeAccount(id){let used=db.txns.some(t=>t.from===id||t.to===id);if(used){toast('Bu hisobda operatsiyalar bor. Avval ularni o‘chiring.');return}if(confirm('Hisob o‘chirilsinmi?')){db.accounts=db.accounts.filter(a=>a.id!==id);save()}}
+function openBudget(){$('bCategory').innerHTML=cats.expense.map(([i,n])=>`<option value="${n}">${i} ${n}</option>`).join('');$('bLimit').value='';$('budgetModal').classList.add('show')}
+function saveBudget(){let category=$('bCategory').value,limit=Number($('bLimit').value);if(!limit||limit<1){toast('Limit summasini kiriting');return}let old=db.budgets.find(b=>b.category===category);if(old)old.limit=limit;else db.budgets.push({category,limit});closeModal('budgetModal');save();toast('Budjet saqlandi')}
+function deleteBudget(cat){if(confirm('Budjet limiti o‘chirilsinmi?')){db.budgets=db.budgets.filter(b=>b.category!==cat);save()}}
+function accountCard(a){let bal=accountBalance(a),credit=a.type==='credit',used=credit?bal:0,available=credit?Math.max(0,a.limit-used):0;return `<div class="card account-card"><div class="account-top"><span class="emoji">${a.icon||'💳'}</span><button class="iconbtn" onclick="removeAccount('${a.id}')">⋯</button></div><div class="item-title" style="margin-top:10px">${esc(a.name)}</div><div class="account-meta">${typeName(a.type)}</div><div class="account-bal ${credit?'negative':''}">${money(credit?bal:bal)}</div>${credit?`<div class="account-meta">Qarz · Limit: ${money(a.limit)}<br>Bo‘sh limit: ${money(available)}</div><div class="bar" style="margin-top:9px"><i style="width:${a.limit?Math.min(100,Math.max(0,used/a.limit*100)):0}%;background:var(--red)"></i></div>`:`<div class="account-meta">Hisobdagi mablag‘</div>`}</div>`}
+function txLabel(t){let a=db.accounts.find(x=>x.id===t.from),b=db.accounts.find(x=>x.id===t.to);if(t.type==='income')return `+ ${esc(t.category)} · ${esc(b?.name||'Hisob')}`;if(t.type==='expense')return `− ${esc(t.category)} · ${esc(a?.name||'Hisob')}`;return `⇄ ${esc(a?.name||'?')} → ${esc(b?.name||'?')}`}
+function txHtml(t){let symbol=t.type==='income'?'+':t.type==='expense'?'−':'⇄',cl=t.type==='income'?'positive':t.type==='expense'?'negative':'amber';return `<div class="item"><div class="item-main"><div class="emoji">${t.type==='income'?'💰':t.type==='expense'?'🛍️':'🔁'}</div><div style="min-width:0"><div class="item-title">${t.type==='transfer'?'Hisoblararo o‘tkazma':esc(t.category)}</div><div class="item-sub">${t.date} · ${txLabel(t)} ${t.note?'· '+esc(t.note):''}</div></div></div><div class="item-right"><strong class="${cl}">${symbol} ${money(t.amount)}</strong><div><button class="iconbtn tiny" onclick="deleteTxn('${t.id}')">O‘chirish</button></div></div></div>`}
+function render(){theme();let m=curMonth(),s=sums(m);$('netWorth').textContent=money(netWorth());$('assets').textContent=money(totalAssets());$('monthIncome').textContent=money(s.income);$('monthExpense').textContent=money(s.expense);
+$('homeAccounts').innerHTML=db.accounts.length?db.accounts.slice(0,4).map(a=>`<div class="card" style="margin:0;padding:11px"><div class="row"><span>${a.icon||'💳'} <span class="small">${esc(a.name)}</span></span></div><strong style="display:block;margin-top:7px;font-size:14px">${money(accountBalance(a))}</strong><span class="tiny muted">${typeName(a.type)}</span></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Hisob qo‘shishdan boshlang</div>';
+$('accountsList').innerHTML=db.accounts.length?db.accounts.map(accountCard).join(''):'<div class="empty" style="grid-column:1/-1">Hali hisoblar yo‘q. Naqd pul yoki kartangizni qo‘shing.</div>';
+let budgets=db.budgets;$('homeBudgets').innerHTML=budgets.length?budgets.slice(0,3).map(b=>{let spent=monthTx(m).filter(t=>t.type==='expense'&&t.category===b.category).reduce((x,t)=>x+t.amount,0),pct=Math.min(100,spent/b.limit*100);return `<div style="margin:10px 0"><div class="row"><span>${esc(b.category)}</span><span class="small">${money(spent)} / ${money(b.limit)}</span></div><div class="bar" style="margin-top:6px"><i style="width:${pct}%;background:${pct>=100?'var(--red)':'var(--brand)'}"></i></div></div>`}).join(''):'<div class="empty">Budjet limiti belgilanmagan</div>';
+$('recentTx').innerHTML=db.txns.length?db.txns.slice(0,5).map(txHtml).join(''):'<div class="empty">Operatsiyalar yo‘q</div>';
+let mm=$('txMonth').value||m,filter=$('txFilter').value||'all',q=($('txSearch').value||'').toLowerCase();let list=db.txns.filter(t=>t.date?.startsWith(mm)&&(filter==='all'||t.type===filter)&&JSON.stringify(t).toLowerCase().includes(q));$('txList').innerHTML=list.length?list.map(txHtml).join(''):'<div class="empty">Operatsiya topilmadi</div>';
+$('budgetList').innerHTML=budgets.length?budgets.map(b=>{let spent=monthTx(m).filter(t=>t.type==='expense'&&t.category===b.category).reduce((x,t)=>x+t.amount,0),pct=Math.min(100,spent/b.limit*100);return `<div class="item"><div style="flex:1"><div class="row"><strong>${esc(b.category)}</strong><button class="iconbtn tiny" onclick="deleteBudget('${esc(b.category)}')">✕</button></div><div class="small muted">${money(spent)} sarflandi · ${money(Math.max(0,b.limit-spent))} qoldi</div><div class="bar" style="margin-top:7px"><i style="width:${pct}%;background:${pct>=100?'var(--red)':'var(--brand)'}"></i></div></div></div>`}).join(''):'<div class="empty">Budjet qo‘shilmagan</div>';
+let rm=$('reportMonth').value||m,rs=sums(rm),rt=monthTx(rm);$('repIncome').textContent=money(rs.income);$('repExpense').textContent=money(rs.expense);$('repNet').textContent=money(rs.income-rs.expense);$('repCount').textContent=rt.length;
+let catTotals={};rt.filter(t=>t.type==='expense').forEach(t=>catTotals[t.category]=(catTotals[t.category]||0)+t.amount);let entries=Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);$('categoryReport').innerHTML=entries.length?entries.map(([c,v])=>`<div class="item"><span>${esc(c)}</span><strong>${money(v)}</strong></div>`).join(''):'<div class="empty">Bu oyda xarajat yo‘q</div>'}
+function exportCSV(){let rows=[['Sana','Turi','Summa UZS','Kategoriya','Hisobdan','Hisobga','Izoh'],...db.txns.map(t=>[t.date,t.type,t.amount,t.category,db.accounts.find(a=>a.id===t.from)?.name||'',db.accounts.find(a=>a.id===t.to)?.name||'',t.note||''])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'moliyaviy_operatsiyalar_'+today()+'.csv')}
+function backup(){let payload={app:'Mening moliyam',version:2,exportedAt:new Date().toISOString(),db};download(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'mening_moliyam_zaxira_'+today()+'.json')}
+function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),d=x.db||x.data;if(!Array.isArray(d.accounts)||!Array.isArray(d.txns))throw 0;if(confirm('Joriy ma’lumotlar zaxira bilan almashtirilsinmi?')){db={...defaults,...d};save();toast('Zaxira tiklandi')}}catch(_){toast('Zaxira fayli noto‘g‘ri')}e.target.value=''};r.readAsText(f)}
+async function hashPin(p){let a=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p+'|mm-v2'));return [...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setPin(){let p=prompt('4–8 xonali PIN kiriting');if(p===null)return;if(!/^\d{4,8}$/.test(p)){toast('PIN 4–8 raqam bo‘lsin');return}db.pinHash=await hashPin(p);save();toast('PIN o‘rnatildi')}
+function removePin(){if(!db.pinHash){toast('PIN o‘rnatilmagan');return}let p=prompt('Joriy PIN');if(p===null)return;hashPin(p).then(h=>{if(h===db.pinHash){db.pinHash=null;save();toast('PIN o‘chirildi')}else toast('PIN noto‘g‘ri')})}
+async function unlock(){if(await hashPin($('unlockPin').value)===db.pinHash){$('lock').classList.remove('show');$('lockError').textContent='';$('unlockPin').value=''}else $('lockError').textContent='PIN noto‘g‘ri'}
+function clearAll(){if(!confirm('Barcha hisoblar, operatsiyalar va budjetlar o‘chirilsinmi? Avval zaxira oling.'))return;let th=db.theme;db={...defaults,theme:th};save();toast('Ma’lumotlar tozalandi')}
+['txMonth','txFilter','reportMonth'].forEach(id=>$(id).addEventListener('change',render));$('txSearch').addEventListener('input',render);
+$('txMonth').value=curMonth();$('reportMonth').value=curMonth();render();if(db.pinHash)$('lock').classList.add('show');
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

@@ -1,0 +1,15 @@
+MENING MOLIYAM PRO — GitHub orqali APK yig'ish
+
+1. GitHub'da yangi repository yarating: mening-moliyam-pro
+2. ZIP ichidagi barcha fayl va papkalarni repository'ning asosiy (root) qismiga yuklang.
+   settings.gradle, build.gradle va app papkasi root darajasida turishi kerak.
+   .github/workflows/build-apk.yml faylini ham yuklang.
+3. Repository'da Actions bo'limini oching.
+4. "Build Mening Moliyam PRO APK" workflow'ini tanlab, Run workflow tugmasini bosing
+   (yoki main branch'ga fayllarni yuklaganingizdan keyin avtomatik ishga tushadi).
+5. Build muvaffaqiyatli tugagach, run sahifasining pastidagi Artifacts bo'limidan
+   mening-moliyam-pro-debug-apk faylini yuklab oling.
+6. Yuklangan ZIP ichidan app-debug.apk faylini chiqarib, telefonga o'rnating.
+
+Eslatma: bu debug APK. Ilova offline ishlashga mo'ljallangan. Ma'lumotlar telefonda saqlanadi;
+ilovani o'chirish yoki ma'lumotlarini tozalash ularni yo'qotishi mumkin. JSON zaxira nusxasini oling.
