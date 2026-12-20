@@ -166,4 +166,47 @@ function clearAll(){if(!confirm('Barcha hisoblar, operatsiyalar va budjetlar o�
 ['txMonth','txFilter','reportMonth'].forEach(id=>$(id).addEventListener('change',render));$('txSearch').addEventListener('input',render);
 $('txMonth').value=curMonth();$('reportMonth').value=curMonth();render();if(db.pinHash)$('lock').classList.add('show');
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+function debtIsActive(d){return Number(d.remaining||0)>0}
+function openDebt(){if(!db.accounts.length){toast('Avval hisob qo‘shing');openAccount();return}$('dDirection').value='lent';$('dPerson').value='';$('dAmount').value='';$('dAccount').innerHTML=optionsAccounts();$('dDate').value=today();$('dDue').value='';$('dNote').value='';$('debtModal').classList.add('show')}
+function saveDebt(){
+ const direction=$('dDirection').value,person=$('dPerson').value.trim(),amount=Number($('dAmount').value),accountId=$('dAccount').value,date=$('dDate').value||today(),due=$('dDue').value,note=$('dNote').value.trim();
+ if(!person){toast('Shaxs yoki tashkilot nomini kiriting');return}
+ if(!Number.isSafeInteger(amount)||amount<=0){toast('Summani butun so‘mda kiriting');return}
+ const a=db.accounts.find(x=>x.id===accountId);if(!a){toast('Hisobni tanlang');return}
+ if(direction==='lent'&&a.type==='credit'){toast('Qarz berish uchun pul hisobi tanlang');return}
+ if(direction==='lent'&&accountBalance(a)<amount){toast('Hisobda yetarli mablag‘ yo‘q');return}
+ if(due&&due<date){toast('Qaytarish muddati sanadan oldin bo‘lmasin');return}
+ db.debts=db.debts||[];db.debts.unshift({id:crypto.randomUUID(),direction,person,principal:amount,remaining:amount,accountId,date,due,note});
+ db.txns.unshift({id:crypto.randomUUID(),type:direction==='lent'?'expense':'income',amount,date,from:direction==='lent'?accountId:null,to:direction==='borrowed'?accountId:null,category:direction==='lent'?'Qarz berildi':'Qarz olindi',note:person+(note?' · '+note:'')});
+ closeModal('debtModal');save();toast('Qarz qayd etildi');
+}
+function openRepay(id){const d=db.debts.find(x=>x.id===id);if(!d||!debtIsActive(d))return;$('repayDebtId').value=id;$('repayAmount').value=d.remaining;$('repayAmount').max=d.remaining;$('repayDate').value=today();$('repayNote').value='';$('repayAccount').innerHTML=optionsAccounts();$('repayCaption').textContent=d.person+' · Qoldiq '+money(d.remaining);$('repayModal').classList.add('show')}
+function saveDebtRepayment(){
+ const d=db.debts.find(x=>x.id===$('repayDebtId').value),amount=Number($('repayAmount').value),accountId=$('repayAccount').value,date=$('repayDate').value||today(),note=$('repayNote').value.trim();
+ if(!d||!debtIsActive(d)){toast('Faol qarz topilmadi');return}
+ if(!Number.isSafeInteger(amount)||amount<=0||amount>d.remaining){toast('To‘lov summasini tekshiring');return}
+ const a=db.accounts.find(x=>x.id===accountId);if(!a){toast('Hisobni tanlang');return}
+ if(a.type==='credit'){toast('To‘lov uchun pul hisobi tanlang');return}
+ if(d.direction==='borrowed'&&accountBalance(a)<amount){toast('Hisobda yetarli mablag‘ yo‘q');return}
+ d.remaining-=amount;
+ db.txns.unshift({id:crypto.randomUUID(),type:d.direction==='lent'?'income':'expense',amount,date,from:d.direction==='borrowed'?accountId:null,to:d.direction==='lent'?accountId:null,category:d.direction==='lent'?'Qarz qaytdi':'Qarz qaytarildi',note:d.person+(note?' · '+note:'')});
+ closeModal('repayModal');save();toast(d.remaining?'Qisman to‘lov saqlandi':'Qarz to‘liq yopildi');
+}
+function debtCard(d){
+ const due=d.due?new Date(d.due+'T00:00:00'):null,overdue=due&&due<new Date(today()+'T00:00:00'),a=db.accounts.find(x=>x.id===d.accountId);
+ return '<div class="item"><div class="item-main"><div class="emoji">'+(d.direction==='lent'?'↗️':'↙️')+'</div><div style="min-width:0"><div class="debt-person">'+esc(d.person)+'</div><div class="item-sub">'+esc(d.date)+' · '+esc(a?a.name:'Hisob')+'</div><div class="item-sub">'+(d.due?'Muddat: '+esc(d.due):'Muddat belgilanmagan')+(overdue?' · Muddati o‘tgan':'')+'</div>'+(d.note?'<div class="item-sub">'+esc(d.note)+'</div>':'')+'</div></div><div class="item-right"><div class="debt-remaining">'+money(d.remaining)+'</div><div class="small muted">Jami '+money(d.principal)+'</div><button class="secondary tiny" style="margin-top:5px" onclick="openRepay(\''+d.id+'\')">To‘lov</button></div></div>';
+}
+function renderDebt(){
+ const ds=db.debts||[],lent=ds.filter(d=>d.direction==='lent'&&debtIsActive(d)),borrowed=ds.filter(d=>d.direction==='borrowed'&&debtIsActive(d));
+ const l=lent.reduce((s,d)=>s+Number(d.remaining||0),0),b=borrowed.reduce((s,d)=>s+Number(d.remaining||0),0);
+ $('lentTotal').textContent=money(l);$('borrowedTotal').textContent=money(b);$('lentCount').textContent=lent.length+' ta faol qarz';$('borrowedCount').textContent=borrowed.length+' ta faol qarz';
+ $('lentDebtList').innerHTML=lent.length?lent.map(debtCard).join(''):'<div class="empty">Berilgan faol qarzlar yo‘q</div>';
+ $('borrowedDebtList').innerHTML=borrowed.length?borrowed.map(debtCard).join(''):'<div class="empty">Olingan faol qarzlar yo‘q</div>';
+ $('homeDebtSummary').innerHTML='<div class="row"><span>Qaytishi kerak: <b class="positive">'+money(l)+'</b></span><span>To‘lash kerak: <b class="negative">'+money(b)+'</b></span></div>';
+}
+const renderWithoutDebts=render;
+render=function(){renderWithoutDebts();renderDebt()};
+function exportPDF(){go('reports');setTimeout(()=>window.print(),250)}
+renderDebt();
 </script></body></html>
