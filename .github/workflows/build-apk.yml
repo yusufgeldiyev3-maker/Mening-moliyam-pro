@@ -3,7 +3,7 @@ name: Build Mening Moliyam PRO APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/pro-complete-upgrade]
   workflow_dispatch:
 
 permissions:
